@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 340" width="1120" height="340" font-family="Arial,sans-serif">
+<title>Five English LRS3 examples, two exact matches and three one-word errors</title>
+<rect width="1120" height="340" fill="#111115" rx="20"/>
+<g fill="white">
+<text x="40" y="50" font-size="25" font-weight="bold">What the model read</text>
+<text x="1080" y="49" text-anchor="end" font-size="16" fill="#cccbd2">LRS3   /   5 pre-cropped English clips</text>
+<path stroke="#414146" d="M40 76H1080 M40 190H1080"/>
+<g font-size="15" letter-spacing="2" fill="#aaaab5">
+<text x="40" y="121">REFERENCE</text><text x="40" y="160">ESTIMATE</text>
+<text x="40" y="235">REFERENCE</text><text x="40" y="274">ESTIMATE</text>
+</g>
+<g font-size="25">
+<text x="220" y="121">The first lesson is about <tspan font-weight="bold">humility</tspan></text>
+<text x="220" y="160">The first lesson is about <tspan font-weight="bold" fill="#ff6279">human</tspan></text>
+<text x="220" y="235">I would love to hear from you</text>
+<text x="220" y="274">I would love to hear from you</text>
+</g>
+<g font-size="18" text-anchor="end" font-weight="bold">
+<text x="1080" y="139" fill="#ff6279">One word changed</text>
+<text x="1080" y="253">Exact match</text>
+</g>
+<text x="40" y="316" font-size="16" fill="#aaaab5">Across all five clips, two sentences matched exactly and three had a one-word error.</text>
+</g></svg>

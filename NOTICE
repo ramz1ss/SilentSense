@@ -1,0 +1,7 @@
+SilentSense
+Copyright 2026 Ramzi (ramz1ss)
+https://github.com/ramz1ss
+
+The facial alignment targets are derived from the Auto-AVSR MediaPipe reference.
+Auto-AVSR preprocessing, Copyright 2023 Imperial College London (Pingchuan Ma).
+https://github.com/mpc001/auto_avsr

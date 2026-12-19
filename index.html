@@ -1,0 +1,130 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>SilentSense • Motion studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f7;color:#19191d;font:14px Arial,sans-serif}main,header>div{width:min(1190px,93%);margin:auto}header{background:white;border-bottom:1px solid #dddfe2}header>div,.row,nav{display:flex;align-items:center;gap:10px}header>div{height:74px}strong{font-size:23px;letter-spacing:-1.1px}b{font-weight:600}svg{width:18px;height:18px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}button,select,input{font:inherit}button,select,.tag,input[type=text]{border:1px solid #dddde3;border-radius:9px;padding:11px 15px;background:white;color:inherit;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}button:hover{background:#eeeef1}button:disabled{opacity:.5;cursor:default}.push{margin-left:auto}small,p,.muted{color:#686872;font-size:13px;line-height:1.55}h1{font-size:32px;letter-spacing:-1.35px;margin:0}h2{font-size:18px;letter-spacing:-.45px;margin:0}p{margin:6px 0}.title{margin:32px 0 21px;flex-wrap:wrap}.red,.red:hover{background:#bc1635;color:white;border-color:#bc1635}.red:hover{background:#a00d2c}section{background:white;border:1px solid #e1e1e6;border-radius:17px;overflow:hidden;box-shadow:0 2px 4px #17171b05}article{display:grid;grid-template-columns:1.95fr 1fr;gap:20px}nav{padding:13px 16px;gap:3px}nav button,.plain{border:none;padding:10px 12px;color:#63636c;font-size:13px}nav .on{background:#fcebef;color:#b41131}#stage{position:relative;background:#100c12;display:grid;place-items:center;aspect-ratio:1.82;overflow:hidden}canvas{display:block;width:100%}#view{touch-action:none;cursor:crosshair;max-height:100%;height:auto}#stamp,#clock{position:absolute;top:17px;color:white;font:11px monospace;letter-spacing:1px;pointer-events:none}#stamp{left:18px;background:#ffffff14;padding:7px 10px;border-radius:6px}#clock{right:20px;top:25px}i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ee3653;margin-right:6px}.controls{padding:14px 17px;gap:12px}.controls button{padding:9px;border:0}.controls select{padding:7px;font-size:12px}.controls input{min-width:40px;flex:1;accent-color:#bc1635;height:4px}aside{display:flex;flex-direction:column;gap:14px}aside section,.bottom{padding:21px}aside section{flex:1;display:flex;flex-direction:column;justify-content:space-between}.icon{display:grid;place-items:center;width:36px;height:36px;background:#fdecef;color:#c01839;border-radius:10px}.icon svg{width:23px;height:23px}.purple{background:#f1edfd;color:#7553cc}.val{font-size:31px;letter-spacing:-1px;font-weight:600;margin:10px 0}.val small{font-weight:400;letter-spacing:0;margin-left:10px}.graph{height:57px}.tag{font-size:12px;padding:6px 9px;background:#f6f6f8;border:0;cursor:default}.bottom{margin:20px 0}.wrap{flex-wrap:wrap}.bottom .row+div{margin-top:15px}dialog{max-width:min(490px,94vw);border:none;border-radius:18px;padding:26px;color:inherit}dialog::backdrop{background:#13121788}dialog p{margin:15px 0;font-size:15px}footer{margin:22px 0 32px}#hint{background:#fff2e8;padding:12px;border-radius:10px;margin-bottom:15px}#templates button{font-size:12px;margin:5px 5px 0 0}#result{font-weight:bold;color:#ab1733}input[type=text]{width:155px;cursor:text}#progress{width:100%;accent-color:#bd1837}#brand{width:37px;height:37px;background:#bd1433;color:white;border-radius:11px;padding:6px;stroke-width:2.2}
+@media(max-width:850px){article{grid-template-columns:1fr}aside{display:grid;grid-template-columns:1fr 1fr}aside section{padding:14px}h2{font-size:16px}.row{gap:7px}.title{margin:20px 0 14px}h1{font-size:26px}.title button{padding:9px}header .muted,nav span,.hideMobile{display:none}nav{padding:8px 4px}nav button{padding:9px 7px}aside .row{flex-wrap:wrap}.val small{display:block;margin:0}.controls{padding:9px}.controls small{font-size:11px}.tag{font-size:11px}#stamp,#clock{font-size:9px;top:9px}#clock{top:15px}aside .tag{margin:0}.bottom{padding:15px}.icon{width:29px;height:29px}.bottom button{font-size:12px}header>div{height:62px}}
+@media(max-width:480px){.controls #full{display:none}.controls select{padding:5px}.controls button{padding:6px}.controls small{white-space:nowrap}aside{grid-template-columns:repeat(2,minmax(0,1fr))}aside section{padding:10px}aside h2{font-size:14px}#meters .row{gap:4px}.title button{margin:0}nav button{font-size:12px;padding:8px 5px}} </style>
+<header><div><svg id=brand viewBox="0 0 24 24"><path d="M2 10v4m5-9v14m5-17v20m5-16v12m5-8v4"/></svg><strong>SilentSense</strong><span class="push muted"><i style="background:#259865"></i> On-device processing</span><button class="plain push" style="margin-left:auto" id=help data-icon="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01">Guide</button></div></header>
+<main><div class="row title"><div><h1>Motion studio</h1><p>Explore lip and body movement in real time.</p></div><button class="push red" onclick="document.getElementById('aiGuide').showModal()">AI setup</button><button id=exporter data-icon="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5">Export CSV</button></div>
+<div id=hint hidden role=status></div>
+<article><section><nav><button id=demo class=on data-icon="M5 4l15 8-15 8z">Demo</button><button id=cam data-icon="M2 6h13v12H2zM15 10l7-4v12l-7-4">Camera</button><button id=file data-icon="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5">Open video</button><input hidden id=pick type=file accept="video/*"><button id=zones class=push data-icon="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5M9 9h6v6H9z"><span>Set regions</span></button></nav>
+<div id=stage><canvas id=view width=1000 height=550></canvas><div id=stamp><i></i>SIMULATION</div><div id=shake hidden style="position:absolute;bottom:5px;background:#211921ef;color:white;padding:6px 9px;font-size:12px;border-radius:6px;pointer-events:none">Widespread change · Check camera and framing</div><div id=clock></div></div>
+<div class="row controls"><button id=play class=red></button><button id=reset title="Restart analysis" data-icon="M4 4v6h6M4 10a8 8 0 1 1 1 7"></button><input id=seek aria-label="Position" type=range min=0 max=12 step=.01 value=0><small id=time></small><select id=speed aria-label="Playback speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option selected value="1">1×</option><option value="1.5">1.5×</option></select><button id=full title="Full screen" data-icon="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"></button></div></section>
+<aside id=meters></aside></article>
+<section class=bottom><div class="row wrap"><h2>Pattern matching</h2><span class=tag id=count></span><button id=clear class="plain push">Clear samples</button></div>
+<p>Record a 2-second example, then repeat it with Compare. Keep your framing and timing consistent.</p>
+<div class="row wrap" style="margin-top:15px"><select id=kind aria-label="Pattern type"><option value=0>Lip movement</option><option value=1>Body motion</option></select><input type=text maxlength=30 id=label placeholder="Word or gesture" aria-label="Sample name"><button class=red id=record>● &nbsp; Record sample</button><button id=compare>Compare</button><span id=result role=status></span></div><progress hidden id=progress max=24></progress><div id=templates></div></section>
+<footer class="row wrap muted">Motion mode · No AI or audio · Video stays on this device <button class="plain push" id=offline>Download offline app</button><span>@ramziss_</span></footer>
+<dialog id=aiGuide><h2>Read English lips with local AI</h2><p>Motion studio measures pixel changes. The optional desktop tool estimates spoken words from a saved video.</p><p>Download the full SilentSense project. Install Python 3.12, then open <b>Start-Windows.cmd</b> on Windows. On macOS or Linux, follow the README.</p><p>Review the research-only model terms before downloading. Pick a video with one consenting speaker facing the camera. Look beside it for the estimated TXT transcript and SRT subtitles. Verify every line.</p><button class=red onclick="this.parentNode.close()">Close</button></dialog><dialog id=guide><h2>Using SilentSense</h2><p>Try the simulation first. Pause, restart, record a sample named “open”, then pause, restart and compare the same two seconds.</p><p>For real footage, use a steady camera, even light and a front-facing subject with permission. Choose Set regions and drag around the lips, then the torso. Regions stay fixed. Redraw them if the subject moves out of frame.</p><p>Each graph shows the last 120 readings. File comparisons sample 24 fixed positions over two seconds of playback. A warning appears when over 32% of sampled points outside the boxes change substantially. Check that the person is still in frame. The percentage is the share of pixels whose brightness changed by more than 14 levels since the last reading. Lighting, camera shake and background movement can affect both readings.</p><p>Compare checks brightness patterns against your labeled samples. Similar movements can match the wrong word. This cannot transcribe conversations or infer feelings, intent or honesty.</p><p>Switching sources or redrawing clears samples and readings. Restart clears readings only. CSV includes the last 21,600 measurements. Switch to Demo to stop the camera.</p><button class=red onclick="this.parentNode.close()">Got it</button></dialog></main>
+<video muted playsinline hidden id=video></video>
+<script>
+const original='<!doctype html>'+document.documentElement.outerHTML;
+document.getElementById('offline').onclick=()=>{let a=document.createElement('a');a.download='SilentSense.html';a.href=URL.createObjectURL(new Blob([original],{type:'text/html'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+const $=id=>document.getElementById(id),icon=d=>'<svg viewBox="0 0 24 24"><path d="'+d+'"/></svg>';
+document.querySelectorAll('[data-icon]').forEach(e=>{e.insertAdjacentHTML('afterbegin',icon(e.dataset.icon));e.ariaLabel=e.textContent||e.title||'Set regions'})
+const colors=['#ce2144','#7853cb'],names=['Lip movement','Body motion'];
+names.forEach((n,i)=>$('meters').insertAdjacentHTML('beforeend','<section><div class=row><span class="icon '+(i?'purple':'')+'">'+icon(i?'M15 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0M3 20v-4q0-6 9-6t9 6v4M7 17v4m10-4v4':'M1 12Q8 4 12 8Q16 4 23 12Q12 24 1 12M1 12Q7 11 12 12T23 12')+'</span><h2>'+n+'</h2><span class="tag push" id=s'+i+'></span></div><div class=val><span id=v'+i+'>0%</span><small>pixels changed</small></div><canvas class=graph width=500 height=90 id=g'+i+'></canvas><div class="row muted"><small>Earlier</small><small class=push>Now</small></div></section>'))
+const canvas=$('view'),c=canvas.getContext('2d'),v=$('video'),buffer=document.createElement('canvas'),ctx=buffer.getContext('2d',{willReadFrequently:true});buffer.width=1000;buffer.height=550;
+let mode='demo',run=true,t=0,duration=12,last=0,stream,url,edit=-1,start,boxes,logs=[],hist=[],prev=[],samples=[],job,serial=0;
+function note(s=''){$('hint').hidden=!s;$('hint').textContent=s}
+const base=()=>[[435,280,130,66],[276,406,448,131]];
+boxes=base();
+const bg=document.createElement('canvas');bg.width=1000;bg.height=550;let b=bg.getContext('2d'),grad=b.createRadialGradient(500,275,20,500,275,535);grad.addColorStop(0,'#421321');grad.addColorStop(1,'#100e16');b.fillStyle=grad;b.fillRect(0,0,1000,550);b.fillStyle='#ffffff0b';for(let j=0;j<1000;j+=42)b.fillRect(j,0,1,550);for(let j=0;j<550;j+=42)b.fillRect(0,j,1000,1);
+let dots=[],seed=123,rand=()=>((seed=seed*16807%2147483647)/2147483647),exp=Math.exp;
+for(let y=42;y<565;y+=3.6){
+let z=(y-208)/166,w=y<374?Math.sqrt(1-z*z)*139*(1-.25*Math.max(0,z)):0;
+let neck=y>320?76+Math.max(0,y-395)**1.47*.17:0;
+w=Math.max(w,neck);
+for(let a=-1.56;a<1.56;a+=3.5/w){
+let x=w*Math.sin(a),X=Math.abs(x),G=(u,q,h,k)=>exp(-(((X-u)/h)**2)-((y-q)/k)**2);
+let depth=34*G(0,260,19,22)+20*G(0,230,15,46)-20*G(53,205,33,19)+14*G(53,180,37,14)+15*G(75,247,35,27)+10*G(15,305,30,12)+12*G(0,349,35,20);
+let yy=y-depth*.57+Math.sin(a)**2*8,xx=x+depth*x*.003;
+let intensity=.26+.45*Math.cos(a)+.29*Math.sin(-2*a)+.32*rand()+depth*.009-.7*G(51,205,29,7)-.6*G(0,314,40,5);
+if(y>=370&&y<420)intensity*=.55;
+dots.push([xx,yy,Math.min(1,Math.max(.05,intensity)),1+rand()*1.25,rand()*2])
+}}
+function simulate(){
+ctx.drawImage(bg,0,0);let open=(.5-.5*Math.cos(2*Math.PI*t))**2*(t%6<3?17:3),sway=16*Math.sin(t*Math.PI/3),lift=12*Math.sin(t*Math.PI*2/3);
+ctx.fillStyle='#ff4965';
+for(let [x,y,o,r,j] of dots){
+let body=Math.max(0,Math.min(1,(y-370)/80)),lip=Math.abs(x)<46&&Math.abs(y-313)<35?Math.cos(x/46*1.57)**2*(1-Math.abs(y-313)/35):0;
+ctx.globalAlpha=o;ctx.fillRect(500+x+body*sway,y+body*lift+Math.sign(y-313)*open*lip,r,r)}
+ctx.globalAlpha=1;ctx.strokeStyle='#ff7788';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(500,313,38-open*.4,2+open,0,0,7);ctx.stroke();
+}
+function paint(){
+if(mode==='demo')simulate();else if(v.readyState>=2){let scale=Math.min(1000/v.videoWidth,550/v.videoHeight),w=v.videoWidth*scale,h=v.videoHeight*scale;ctx.fillStyle='#100e16';ctx.fillRect(0,0,1000,550);ctx.drawImage(v,(1000-w)/2,(550-h)/2,w,h)}
+overlay()}
+function overlay(){c.drawImage(buffer,0,0);boxes.forEach(([x,y,w,h],i)=>{c.strokeStyle=c.fillStyle=i?'#bb9bff':'#ff506c';c.lineWidth=1.4;c.strokeRect(x,y,w,h);c.lineWidth=4;for(let a of [0,1])for(let b of [0,1]){let u=x+w*a,q=y+h*b;c.beginPath();c.moveTo(u+(a?-13:13),q);c.lineTo(u,q);c.lineTo(u,q+(b?-13:13));c.stroke()}c.font='bold 15px monospace';c.fillText(i?'BODY':'LIPS',x,Math.max(20,y-10))})}
+function graph(i,n){let a=$('g'+i).getContext('2d');a.clearRect(0,0,500,90);a.fillStyle='#e6e6ea';for(let y of [12,48,84])a.fillRect(0,y,500,1);let data=hist.map(h=>h[i]),max=Math.max(5,...data);a.beginPath();a.moveTo(0,84);data.forEach((p,j)=>a.lineTo(500-(data.length-1-j)*4.2,84-p/max*78));a.strokeStyle=colors[i];a.lineWidth=3;a.stroke();a.lineTo(500,90);a.lineTo(0,90);let g=a.createLinearGradient(0,0,0,90);g.addColorStop(0,colors[i]+'55');g.addColorStop(1,colors[i]+'03');a.fillStyle=g;a.fill();$('v'+i).textContent=n.toFixed(1)+'%';$('s'+i).textContent=n<1?'Still':n<12?'Moving':'Active'}
+let outside;
+function checkScene(){
+let pixels=ctx.getImageData(0,0,1000,550).data,next=[],changed=0;
+for(let y=10;y<550;y+=20)for(let x=10;x<1000;x+=20){
+if(boxes.some(([a,b,w,h])=>x>=a&&x<a+w&&y>=b&&y<b+h))continue;
+let k=(y*1000+x)*4,z=(pixels[k]+2*pixels[k+1]+pixels[k+2])/4;
+if(outside&&Math.abs(outside[next.length]-z)>18)changed++;next.push(z)}
+outside=next;let flag=next.length>=40&&changed/next.length>.32;$('shake').hidden=!flag;
+return flag?1:0}
+function measure(){let f=[],values=boxes.map(([x,y,w,h],i)=>{
+let data=ctx.getImageData(x,y,w,h).data,old=prev[i],next=new Uint8Array(w*h),diff=0,grid=new Float32Array(96),cnt=new Uint32Array(96);
+for(let j=0;j<w*h;j++){let k=j*4,p=next[j]=(data[k]+2*data[k+1]+data[k+2])/4;if(old&&Math.abs(old[j]-p)>14)diff++;let cell=Math.floor((j%w)*12/w)+12*Math.floor(Math.floor(j/w)*8/h);grid[cell]+=p;cnt[cell]++}
+prev[i]=next;f.push(grid.map((p,j)=>p/cnt[j]));return 100*diff/(w*h)})
+hist.push(values);if(hist.length>120)hist.shift();values.forEach((n,i)=>graph(i,n));logs.push([t,...values,mode==="demo"?0:checkScene()]);if(logs.length>21600)logs.shift();
+if(job){let target=mode!=='cam'?job.frames.length+1:Math.min(24,1+Math.round((performance.now()-job.begin)*.012));while(job.frames.length<target)job.frames.push(f[job.i]);$('progress').value=job.frames.length;if(job.frames.length===24)finish()}}
+function vector(frames){return frames.flatMap(row=>Array.from(row,(v,j)=>v-frames[0][j]))}
+function match(vec,list){
+let ss=vec.reduce((s,x)=>s+x*x,0);
+let scores=list.map(o=>{let sum=0,err=0;vec.forEach((v,j)=>{sum+=o.vec[j]**2;err+=(o.vec[j]-v)**2});return {name:o.name,d:Math.sqrt(err/(ss+sum||1))}}).sort((a,b)=>a.d-b.d);
+return scores.length&&scores[0].d<.54&&(!scores[1]||scores[1].d-scores[0].d>.07)?'Closest sample · '+scores[0].name:'No clear match'}
+function finish(){let vec=vector(job.frames),{i,name}=job;
+if(Math.max(...vec.map(Math.abs))<3)$('result').textContent='Too little movement. Try again.'
+else if(name){samples=samples.filter(o=>o.name!==name||o.i!==i);samples.push({name,i,vec});$('result').textContent='Sample saved'}
+else $('result').textContent=match(vec,samples.filter(o=>o.i===i));cancel();list()}
+function cancel(){if(job&&job.frames.length<24)$('result').textContent='Capture canceled';job=null;$('progress').hidden=true;for(let k of ['record','compare','kind','label','clear'])$(k).disabled=false}
+function list(){$('count').textContent=samples.length+' samples';$('templates').replaceChildren();samples.forEach(o=>{let btn=document.createElement('button');btn.textContent=(o.i?'Body':'Lips')+' · '+o.name+' ×';btn.title='Remove sample';btn.onclick=()=>{if(!job){samples=samples.filter(s=>s!==o);list()}};$('templates').append(btn)})}
+async function capture(save){let i=+$('kind').value,name=save?$('label').value.trim():'';
+if(edit>=0)return note('Finish drawing the regions first.');
+if(save&&!name)return $('label').focus(),note('Enter a word or gesture to label the sample.');
+if(!save&&!samples.some(o=>o.i===i))return note('Record a sample for this type of movement first.');
+if(mode==='file'&&(duration-t)+.001<2*+$('speed').value)return note('Seek earlier to leave two seconds for recording.');
+if(mode==='demo'&&duration-t<2*+$('speed').value)restart();
+if(mode==='file'){v.pause();run=false;controls()}else{if(!run)await toggle();if(!run)return;}note();job={i,name,frames:[],begin:performance.now()};$('result').textContent=save?'Recording…':'Comparing…';$('progress').value=0;$('progress').hidden=false;for(let k of ['record','compare','kind','label','clear'])$(k).disabled=true;
+if(mode==='file')sampleFile(job,t)}
+async function sampleFile(task,from){
+let step=+$('speed').value/12;
+try{
+for(let n=0;n<24;n++){
+if(job!==task)return;
+let position=from+n*step;
+await new Promise((resolve,reject)=>{
+let done=()=>{clearTimeout(timer);v.removeEventListener('seeked',done);resolve()};
+let timer=setTimeout(()=>{v.removeEventListener('seeked',done);reject(Error('seek'))},5000);
+v.addEventListener('seeked',done);v.currentTime=position});
+if(job!==task)return;
+t=v.currentTime;paint();measure();
+}
+if(!job&&mode==='file'&&!run&&edit<0)await toggle()
+}catch{if(job===task){cancel();note('Could not read the selected frames. Try another clip.')}}}
+function wipe(all=false){cancel();hist=[];prev=[];logs=[];outside=null;$('shake').hidden=true;if(all){samples=[];$('result').textContent='';list()}graph(0,0);graph(1,0)}
+function controls(){$('play').innerHTML=icon(run?'M8 5v14m8-14v14':'M5 4l15 8-15 8z');$('play').ariaLabel=run?'Pause':'Play';$('seek').disabled=$('speed').disabled=mode==='cam';$('seek').max=duration;for(let k of ['demo','cam','file'])$(k).classList.toggle('on',mode===k);$('stamp').innerHTML='<i></i>'+(!run?'PAUSED':mode==='demo'?'SIMULATION':mode==='cam'?'CAMERA':'VIDEO')}
+function restart(){wipe();t=0;if(mode==='file')v.currentTime=0;paint()}
+async function toggle(){if(job&&mode==='file')cancel();if(edit>=0)return note('Finish drawing both regions or click Set regions to cancel.');if(run){cancel();v.pause();run=false}else{if(mode==='file'&&v.ended)restart();if(mode!=='demo')try{await v.play()}catch{return note('Playback unavailable. Try another video or camera.')}run=true}controls()}
+function stop(){serial++;stream?.getTracks().forEach(tr=>tr.stop());stream=null;v.onloadedmetadata=v.onerror=null;v.pause();v.srcObject=null;v.removeAttribute('src');v.load();if(url)URL.revokeObjectURL(url);url=null}
+function source(k){stop();mode=k;t=0;duration=12;run=k==='demo';boxes=base();$('zones').classList.remove('on');edit=-1;start=null;$('speed').value='1';wipe(true);note();controls();if(run)paint()}
+async function load(k,file){source(k);let id=serial;note(k==='cam'?'Waiting for camera permission…':'Opening video…');
+function fail(){if(id!==serial)return;source('demo');note(k==='cam'?'Camera unavailable. Check browser permission or open a video.':'Cannot play this file. Try an MP4 or WebM video.')}
+v.onerror=fail;v.onloadedmetadata=async()=>{if(id!==serial)return;duration=k==='cam'?1:v.duration;if(!Number.isFinite(duration)||!duration)return fail();try{await v.play();if(id!==serial)return;run=true;controls();note('Use Set regions to frame the lips and torso. These boxes stay fixed, even when the person moves away.')}catch{fail()}};
+if(k==='file')v.src=url=URL.createObjectURL(file);else try{let s=await navigator.mediaDevices.getUserMedia({video:true,audio:false});if(id!==serial)return s.getTracks().forEach(tr=>tr.stop());v.srcObject=stream=s;s.getVideoTracks()[0].onended=fail}catch{fail()}}
+let saved,was;
+$('zones').onclick=()=>{if(edit>=0){boxes=saved;endEdit();return}cancel();saved=boxes.map(a=>a.slice());was=run;if(run)toggle();edit=0;note('Drag a tight box around the lips. Set regions again cancels.');$('zones').classList.add('on')}
+function endEdit(){edit=-1;start=null;note();$('zones').classList.remove('on');overlay();if(was)toggle()}
+function point(e){let r=canvas.getBoundingClientRect();return [Math.round(Math.max(0,Math.min(1000,(e.clientX-r.left)*1000/r.width))),Math.round(Math.max(0,Math.min(550,(e.clientY-r.top)*550/r.height)))]}
+canvas.onpointerdown=e=>{if(edit>=0){start=point(e);canvas.setPointerCapture(e.pointerId)}}
+canvas.onpointermove=e=>{if(!start)return;let [x,y]=point(e),[a,b]=start;boxes[edit]=[Math.min(a,x),Math.min(b,y),Math.abs(x-a),Math.abs(y-b)];overlay()}
+canvas.onpointerup=e=>{if(!start)return;canvas.onpointermove(e);start=null;if(boxes[edit][2]<18||boxes[edit][3]<12){boxes[edit]=saved[edit];overlay();return note('Box too small. Drag a larger box for '+names[edit]+'.')}if(++edit===1)note('Now drag a box around the upper body.');else{wipe(true);endEdit()}}
+$('demo').onclick=()=>source('demo');$('file').onclick=()=>$('pick').click();$('pick').onchange=e=>{if(e.target.files[0])load('file',e.target.files[0]);e.target.value=''};$('cam').onclick=()=>load('cam');$('play').onclick=toggle;$('reset').onclick=()=>{if(edit<0)restart()};$('speed').onchange=e=>{cancel();v.playbackRate=+e.target.value};$('seek').oninput=e=>{if(edit>=0)return;cancel();prev=[];t=+e.target.value;outside=null;if(mode==='file')v.currentTime=t;else paint()};v.onseeked=()=>{if(mode==='file')paint()};$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('stage').requestFullscreen?.().catch(()=>note('Full screen unavailable.'));$('help').onclick=()=>$('guide').showModal();$('clear').onclick=()=>{samples=[];list();$('result').textContent=''};$('record').onclick=()=>capture(true);$('compare').onclick=()=>capture(false);
+$('exporter').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['source,seconds,lip_change_percent,body_change_percent,widespread_change_flag\n'+logs.map(r=>mode+','+r.map(x=>x.toFixed(3)).join(',')).join('\n')],{type:'text/csv'}));a.download='SilentSense-'+mode+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0')}
+function tick(now){requestAnimationFrame(tick);if(now-last<80)return;let dt=Math.min(.2,(now-last)/1000);last=now;if(run){if(mode==='file'){if(v.seeking)return;t=v.currentTime;if(v.ended){run=false;cancel();controls()}}else t+=(mode==='demo'?1/12:dt)*+$('speed').value;if(mode==='demo')t%=12;paint();measure()}
+$('clock').textContent=fmt(t)+'.'+String(Math.floor(t*100)%100).padStart(2,'0');$('time').textContent=mode==='cam'?fmt(t):fmt(t)+' / '+fmt(duration);$('seek').value=t}
+window.onpagehide=()=>source('demo');source('demo');requestAnimationFrame(tick)
+</script></html>
