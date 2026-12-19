@@ -97,3 +97,7 @@ SilentSense source code is released under the [Apache License 2.0](LICENSE). See
 The optional [int8 ONNX export by eschmechel](https://huggingface.co/eschmechel/auto-avsr-lrs3-vsr-int8-onnx) derives from [Auto-AVSR by Ma et al.](https://github.com/mpc001/auto_avsr), via the [Amanvir checkpoint](https://huggingface.co/Amanvir/LRS3_V_WER19.1). The model card restricts weights to noncommercial research. They are excluded from this repository. The rounded alignment targets follow the Auto-AVSR MediaPipe mean face. See [upstream preprocessing](https://github.com/mpc001/auto_avsr/tree/main/preparation/detectors/mediapipe). Model and dataset permissions are separate from the application license.
 
 Contributions are welcome. Include reproduction steps and tests. Do not commit recordings, transcripts, model weights or private information.
+
+---
+
+<p align="center"><strong>Made by <a href="https://github.com/ramz1ss">RAMZISS</a></strong></p>
